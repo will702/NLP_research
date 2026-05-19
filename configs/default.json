@@ -1,0 +1,64 @@
+{
+  "project_root": ".",
+  "artifact_dir": "outputs/full_comparison",
+  "seed": 42,
+  "test_size": 0.2,
+  "smoke_test": false,
+  "smoke_rows": 180,
+  "target_files": [
+    "NLP_qwen/AADI_labeled.csv",
+    "NLP_qwen/BUMI_labeled.csv",
+    "NLP_qwen/DEWA_labeled.csv",
+    "NLP_qwen/ELSA_labeled.csv",
+    "NLP_qwen/INET_labeled.csv"
+  ],
+  "training_files": {
+    "master": "../df_train_master_cleaned.csv",
+    "cnbc": "../cnbc_sentiment.csv",
+    "idsmsa": "../IDSMSA.csv"
+  },
+  "huggingface_datasets": [
+    {
+      "name": "intanm_financial_sentiment",
+      "dataset": "intanm/indonesian-financial-sentiment-analysis",
+      "config": "default",
+      "splits": ["train", "test"],
+      "text_col": "text",
+      "label_col": "label",
+      "label_map": {
+        "0": "Negatif",
+        "1": "Netral",
+        "2": "Positif"
+      }
+    },
+    {
+      "name": "indonlu_smsa",
+      "dataset": "indonlp/indonlu",
+      "config": "smsa",
+      "text_col": "text",
+      "label_col": "label",
+      "raw_files": {
+        "train": "https://raw.githubusercontent.com/IndoNLP/indonlu/master/dataset/smsa_doc-sentiment-prosa/train_preprocess.tsv",
+        "validation": "https://raw.githubusercontent.com/IndoNLP/indonlu/master/dataset/smsa_doc-sentiment-prosa/valid_preprocess.tsv",
+        "test": "https://raw.githubusercontent.com/IndoNLP/indonlu/master/dataset/smsa_doc-sentiment-prosa/test_preprocess.tsv"
+      },
+      "delimiter": "\t",
+      "header": false,
+      "columns": ["text", "label"]
+    }
+  ],
+  "tfidf_max_features": 50000,
+  "random_forest_estimators": 300,
+  "finbert_model_name": "michaelmanurung/finbert-indonesia",
+  "roberta_model_name": "will702/indo-roBERTa-financial-sentiment-v2",
+  "qwen_model_name": "Qwen/Qwen2.5-7B-Instruct",
+  "enable_finbert": true,
+  "enable_roberta": true,
+  "enable_qwen": true,
+  "roberta_epochs": 3,
+  "roberta_batch_size": 16,
+  "roberta_max_length": 192,
+  "roberta_learning_rate": 0.00002,
+  "qwen_max_new_tokens": 4,
+  "qwen_max_input_chars": 700
+}
